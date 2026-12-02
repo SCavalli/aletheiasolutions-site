@@ -1,0 +1,619 @@
+/* ALETHEIA Solutions (EN): поверх site-v3.css / site-inner-v3.css.
+   Бренд тот же, правки только там, где прод нарушает impeccable/taste:
+   боковые полосы, eyebrow над каждым разделом, витрина из одинаковых карточек.
+   Цены в USD ещё не утверждены: каждое место цены помечено .tbd + data-price,
+   список слотов в PRICES.md. */
+
+/* --- места под цены и юр. данные, которые ещё ждут подтверждения --- */
+.tbd{display:inline-block;padding:0 .35em;border:1px dashed rgba(201,199,202,.55);
+  border-radius:6px;color:var(--ink);font-style:normal;white-space:nowrap;line-height:1.35}
+
+/* --- боковые полосы (absolute ban) заменены тонированной плашкой --- */
+.launch-note,.role-ex,.def{border-left:0!important;padding:clamp(16px,2vw,22px) clamp(18px,2.2vw,26px)!important;
+  background:rgba(143,211,224,.09);border-radius:14px}
+.proof .inner{border-left:0!important}
+
+/* --- витрина: флагман крупнее, два направления рядом, а не три клона --- */
+.tri-grid.tri-3{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto}
+.tri-3 .tri-card.is-flag{grid-row:span 2;justify-content:space-between;
+  background:rgba(143,211,224,.07);border-color:rgba(143,211,224,.32)}
+.tri-3 .tri-card.is-flag h3{font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:300;letter-spacing:-.025em}
+.tri-3 .tri-card.is-flag p{font-size:1.05rem;max-width:44ch}
+.tri-3 .tri-card.is-flag .flag-sub{margin-top:auto;padding-top:28px;display:block;
+  color:var(--muted);font-size:14.5px;line-height:1.5;max-width:44ch}
+@media(max-width:820px){
+  .tri-grid.tri-3{grid-template-columns:1fr}
+  .tri-3 .tri-card.is-flag{grid-row:auto}
+}
+
+/* --- первый экран: без кикера и подсказки скролла, цифры часов без тире --- */
+.hero h1{max-width:16ch}
+
+/* --- контакты: форма открыта сразу, это основной канал EN-версии --- */
+.close .contact-grid{margin:var(--gap-l) auto 0;max-width:560px;text-align:left}
+.close .contact-alt{margin-top:18px;color:var(--muted);font-size:15px;text-align:center}
+.close .contact-alt a{color:var(--ink);border-bottom:1px solid var(--hair-strong)}
+.close .contact-alt a:hover{border-bottom-color:var(--accent)}
+.lead-form textarea{width:100%;min-height:96px;resize:vertical;font:inherit;color:var(--ink);
+  background:transparent;border:1px solid var(--hair-strong);border-radius:12px;padding:12px 14px}
+.lead-form textarea:focus{outline:none;border-color:var(--accent)}
+
+/* --- юр. строка в подвале --- */
+.foot-bottom .legal{color:var(--muted)}
+
+/* --- цена тарифа: заглушка остаётся в строке, не превращается в блок --- */
+.tier-price .tbd{display:inline-block!important;margin-top:0!important;font-family:inherit!important;
+  font-size:inherit!important;color:var(--ink)!important;letter-spacing:inherit}
+
+/* --- флагман: цена и ссылка внизу одним блоком, без провала посередине --- */
+.tri-3 .tri-card.is-flag .go{margin-top:14px;padding-top:0}
+
+/* --- направления на десктопе: суть слева, условия справа, меньше пустой половины --- */
+@media(min-width:980px){
+  .scope .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(3rem,6vw,6rem);align-items:end}
+  .scope .wrap>h2{grid-column:1/-1}
+  .scope .scope-note{margin-top:0;align-self:end}
+}
+
+/* ================= внутренние страницы на системе главной ================= */
+.page-hero{padding:clamp(4.5rem,11vh,7.5rem) 0 clamp(3.5rem,8vh,5.5rem)}
+.page-hero .backlink{display:inline-block;color:var(--muted);font-size:15px;margin-bottom:var(--gap-m)}
+.page-hero .backlink:hover{color:var(--ink)}
+.page-hero h1{font-family:var(--font-head);font-weight:300;letter-spacing:-.032em;line-height:1.06;
+  font-size:clamp(2.2rem,4.8vw,3.9rem);max-width:18ch;text-wrap:balance}
+.page-hero .lede{margin-top:var(--gap-m);max-width:56ch;color:var(--muted);
+  font-size:clamp(1.05rem,1.6vw,1.25rem);text-wrap:pretty}
+.page-hero .actions{margin-top:var(--gap-m);display:flex;gap:14px;flex-wrap:wrap}
+.page-hero .cta-note{margin-top:18px;max-width:52ch}
+
+/* строки «вход / работа / результат» внутри роли */
+.role dd .io{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:4px 16px;margin-top:2px}
+.role dd .io b{color:var(--ink);font-weight:500;font-size:15px}
+.role dd .io span{font-size:16px}
+.role.is-plain:hover{transform:none}
+.section-intro{margin-top:var(--gap-s);max-width:62ch;color:var(--muted);text-wrap:pretty}
+.section-intro + .section-intro{margin-top:14px}
+.flagship h2 + .section-intro{margin-top:var(--gap-s)}
+.small-note{margin-top:var(--gap-m);max-width:62ch;color:var(--muted-dim);font-size:15.5px;text-wrap:pretty}
+
+/* FAQ: нативный details, без JS, открывается всегда */
+.faq-list{margin-top:var(--gap-l);border-top:1px solid var(--hair)}
+.faq-list details{border-bottom:1px solid var(--hair)}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;
+  padding:22px 0;font-size:clamp(1.05rem,1.7vw,1.2rem);font-weight:500;letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";color:var(--accent);font-weight:400;flex:none}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.faq-list details p{padding:0 0 24px;max-width:66ch;color:var(--muted);text-wrap:pretty}
+
+/* сравнение «сканер против пентеста»: две колонки строками, не таблица-клон */
+.compare{margin-top:var(--gap-l);border-top:1px solid var(--hair)}
+.compare .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-m);
+  padding:18px 0;border-bottom:1px solid var(--hair)}
+.compare .row.head{color:var(--muted-dim);font-size:14px;font-weight:700;letter-spacing:.02em}
+.compare .row div:first-child{color:var(--muted)}
+.compare .row div:last-child{color:var(--ink)}
+@media(max-width:760px){.compare .row{grid-template-columns:1fr;gap:6px}
+  .compare .row.head{display:none}
+  .compare .row div:first-child::before{content:"Scanner: ";color:var(--muted-dim)}
+  .compare .row div:last-child::before{content:"Pentest: ";color:var(--muted-dim)}}
+
+/* два списка рядом: обычный scope и только по отдельному согласованию */
+.split{margin-top:var(--gap-l);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap-l)}
+.split h3{font-family:var(--font-head);font-weight:400;font-size:1.2rem;letter-spacing:-.02em}
+.split .sub{margin-top:6px;color:var(--muted-dim);font-size:15px}
+.split ul{margin-top:18px;list-style:none;border-top:1px solid var(--hair)}
+.split li{padding:11px 0;border-bottom:1px solid var(--hair);color:var(--muted);font-size:16px}
+
+/* три цифры РЕЗИДЕНТа: без «hero-metric», просто строки */
+.zero-list{margin-top:var(--gap-l);border-top:1px solid var(--hair)}
+.zero-list div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:var(--gap-m);
+  padding:22px 0;border-bottom:1px solid var(--hair)}
+.zero-list dt{font-family:var(--font-head);font-weight:300;font-size:clamp(1.15rem,2vw,1.4rem);letter-spacing:-.02em}
+.zero-list dd{color:var(--muted);max-width:60ch}
+@media(max-width:760px){.zero-list div{grid-template-columns:1fr;gap:6px}}
+
+/* юридические тексты */
+.legal-doc{padding:clamp(4rem,10vh,6rem) 0 var(--gap-xl)}
+.legal-doc h1{font-family:var(--font-head);font-weight:300;letter-spacing:-.03em;font-size:clamp(2rem,4vw,3rem)}
+.legal-doc h2{margin-top:var(--gap-l);font-size:clamp(1.2rem,2vw,1.45rem)!important;max-width:none}
+.legal-doc p,.legal-doc li{margin-top:12px;max-width:68ch;color:var(--muted);text-wrap:pretty}
+.legal-doc ul{padding-left:1.2em}
+.legal-doc .draft-flag{margin-top:var(--gap-s);display:inline-block}
+
+/* поля формы пентеста: select и согласие, в том же языке, что и input */
+.lead-form select{width:100%;padding:14px 16px;border-radius:12px;background:var(--bg);color:var(--ink);
+  border:1px solid var(--hair-strong);font:inherit;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lead-form select:focus{outline:none;border-color:var(--accent)}
+.lead-form .fld-check{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14.5px;line-height:1.5}
+.lead-form .fld-check input{width:18px;height:18px;flex:none;margin-top:2px;padding:0;accent-color:var(--accent)}
+
+/* длинные юр. заглушки в тексте переносятся, иначе на 390 ломают ширину */
+.legal-doc .tbd,.foot-bottom .tbd{white-space:normal}
+
+/* «/мес» не отрывается от суммы на узкой колонке тарифа */
+.tier-price .nw{display:inline!important;margin:0!important;white-space:nowrap;font:inherit!important;color:inherit!important}
+
+/* флагман: примеры задач заполняют высоту карточки по делу, без пустоты */
+.tri-3 .is-flag .flag-list{list-style:none;margin-top:24px;border-top:1px solid var(--hair);max-width:44ch}
+.tri-3 .is-flag .flag-list li{padding:11px 0;border-bottom:1px solid var(--hair);color:var(--muted);font-size:15.5px}
+
+/* витрина не должна упираться карточками в линию следующего раздела */
+.tri{padding-bottom:var(--gap-l)}
+
+/* подзаголовок внутри раздела: второй список не склеивается с первым двойной линией */
+.sub-h{margin-top:var(--gap-l);font-family:var(--font-head);font-weight:400;font-size:1.2rem;letter-spacing:-.02em}
+.sub-h + .roles{margin-top:var(--gap-s)}
+
+/* Шаги: число вместо капс-кикера «STEP n» (критик: эйброу-шаблон). Последовательность реальная, номер оставляем. */
+.launch li::before{content:counter(step);font-family:var(--font-head);font-size:1.4rem;font-weight:300;
+  letter-spacing:0;text-transform:none;color:var(--muted-dim);padding-top:0;line-height:1.2}
+@media(max-width:640px){.launch li{grid-template-columns:2rem minmax(0,1fr)}
+  .launch li div{font-size:15.5px;line-height:1.55}.launch li b{font-size:1.1rem}}
+
+/* Оглавление длинной страницы security: статичная строка ссылок в hero, без JS. */
+.page-index{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:var(--gap-m);padding-top:var(--gap-s);
+  border-top:1px solid var(--hair);font-size:15px}
+.page-index a{color:var(--muted);padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.page-index a:hover{color:var(--ink)}
+
+/* Тап-зоны подвала на мобиле: было 23px, нужно ≥44. */
+.foot-links a,.foot-bottom a{display:inline-flex;align-items:center;min-height:44px}
+.nw{white-space:nowrap}
+/* Утверждённые цены USD (01.12): в строке, без рамки заглушки. */
+.tier-price .price{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important}
+.price{white-space:nowrap;color:var(--ink)}
+
+/* ===== Вау-слой (01.12) ===== */
+/* Кино-hero (ред.3, 01.12): оригинальный клип Kling v3 под бренд, решётка-периметр и потоки данных
+   сходятся к ядру за демо-чатом. Постер = кадр 0 (виден без JS и при сбое видео); reduced-motion — только постер. */
+.hero-film{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:#0A0D14 url(media/hero-lattice-poster.jpg) 70% 50%/cover no-repeat}
+.hero-film video{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block;opacity:.9}
+.hero-film::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(10,13,20,.85) 0%,rgba(10,13,20,.45) 34%,rgba(10,13,20,0) 60%),
+             linear-gradient(180deg,rgba(10,13,20,.6) 0%,rgba(10,13,20,0) 18%,rgba(10,13,20,0) 72%,#0A0D14 100%)}
+@media(max-width:900px){
+  .hero-film{bottom:auto;height:min(78svh,640px);background-image:url(media/hero-lattice-poster-m.jpg);background-position:50% 50%}
+  .hero-film video{object-position:50% 50%;opacity:.75}
+  .hero-film::after{background:linear-gradient(180deg,rgba(10,13,20,.35) 0%,rgba(10,13,20,.7) 45%,#0A0D14 100%)}
+}
+@media(prefers-reduced-motion:reduce){.hero-film video{display:none}}
+/* RESIDENT: снимок устройства. Рамка-волосок, без тени-свечения; подпись честно говорит, что это иллюстрация. */
+.device-shot{margin:0 0 var(--gap-l)}
+.device-shot img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--hair);
+  aspect-ratio:3/2;object-fit:cover;background:#0d1018}
+.device-shot figcaption{margin-top:10px;color:var(--muted-dim);font-size:13.5px}
+@media(max-width:640px){.device-shot img{aspect-ratio:4/3;object-position:30% 50%;border-radius:14px}}
+
+/* Живое демо AI-сотрудника. Статичный чат виден сразу; .is-playing (только JS, без reduced-motion)
+   прячет ещё не «пришедшие» сообщения и показывает их по одному. */
+.demo-sec{padding:var(--gap-xl) 0;border-top:1px solid var(--hair)}
+.demo-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:var(--gap-l);align-items:start}
+.demo-copy{position:sticky;top:110px}
+.demo-copy p{margin-top:var(--gap-s);color:var(--muted);max-width:46ch;text-wrap:pretty}
+.demo-points{margin-top:var(--gap-m);list-style:none;padding:0;display:grid;gap:12px;color:var(--ink);font-size:15.5px}
+.demo-points li{padding-top:12px;border-top:1px solid var(--hair)}
+.chat{margin:0;background:#0F131C;border:1px solid var(--hair-strong);border-radius:20px;overflow:hidden;position:relative}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--hair)}
+.chat-head b{display:block;font-weight:500;font-size:15.5px}
+.chat-head span{display:block;color:var(--muted);font-size:13px}
+.chat-ava{width:36px;height:36px;border-radius:50%;flex:none;position:relative;
+  background:#141924 url(logo-mark-180.png) center/62% no-repeat;border:1px solid rgba(143,211,224,.45)}
+.chat-ava::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;
+  background:var(--cy);border:2px solid #0F131C}
+.chat-log{list-style:none;margin:0;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5}
+.m{max-width:86%;position:relative}
+.m p{margin:0}
+.m time{display:block;margin-top:4px;font-size:11.5px;color:var(--muted-dim);font-variant-numeric:tabular-nums}
+.m-in{align-self:flex-end;background:rgba(143,211,224,.24);border:1px solid rgba(143,211,224,.38);
+  border-radius:16px 16px 4px 16px;padding:10px 14px}
+.m-in time{text-align:right}
+.m-out{align-self:flex-start;background:#161B26;border:1px solid var(--hair);border-radius:16px 16px 16px 4px;padding:10px 14px}
+.m-steps{align-self:flex-start;padding:2px 4px}
+.m-steps ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;color:var(--muted);font-size:13.5px}
+.m-steps li::before{content:"✓";display:inline-block;width:1.4em;color:var(--cy)}
+.m-card{max-width:94%;padding:12px}
+.rep{background:#0B0E15;border:1px solid var(--hair);border-radius:12px;padding:14px 16px}
+.rep-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.rep-h b{font-family:var(--font-head);font-weight:300;font-size:1.05rem;letter-spacing:-.01em}
+.rep-h span{color:var(--muted);font-size:12.5px}
+.rep dl{margin:12px 0 0;display:grid;gap:0}
+.rep dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--hair)}
+.rep dt{color:var(--muted)}
+.rep dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rep dd i{font-style:normal;color:var(--cy);margin-left:6px;font-size:13px}
+.rep dd i.neg{color:#D99A8B}
+.rep-flag{margin-top:10px!important;padding:10px 12px;border-radius:10px;background:rgba(143,211,224,.14);font-size:14px}
+.rep-file{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--muted);
+  border:1px solid var(--hair-strong);border-radius:8px;padding:5px 10px}
+.rep-file::before{content:"";width:10px;height:12px;border:1.5px solid currentColor;border-radius:2px}
+.chat-acts{display:flex;gap:8px;margin-top:10px}
+.chat-acts span{font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid var(--hair-strong);color:var(--ink)}
+.chat-acts span:first-child{background:var(--accent);color:#0A0D14;border-color:var(--accent)}
+.chat figcaption{padding:12px 20px 16px;border-top:1px solid var(--hair);color:var(--muted-dim);font-size:12.5px}
+.chat-replay{position:absolute;top:14px;right:16px;font:inherit;font-size:13px;color:var(--muted);background:transparent;
+  border:1px solid var(--hair-strong);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.chat-replay:hover{color:var(--ink);border-color:var(--accent)}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:13px 16px;background:#161B26;border:1px solid var(--hair);
+  border-radius:16px 16px 16px 4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1.1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chat.is-playing .chat-log>.m:not(.on){display:none}
+.chat.is-playing .chat-log>.m.on{animation:msg .45s var(--ease) both}
+@keyframes msg{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .demo-grid{grid-template-columns:1fr;gap:var(--gap-m)}
+  .demo-copy{position:static}
+}
+@media(max-width:640px){
+  .chat-log{padding:14px;font-size:14.5px}
+  .m{max-width:92%}.m-card{max-width:100%}
+  .chat-head,.chat figcaption{padding-left:14px;padding-right:14px}
+}
+
+/* Образец отчёта: светлая «страница» документа на тёмном фоне. Нейтральный белый без тёплого оттенка;
+   цвет только у уровней критичности, это смысловой код, а не декор. */
+.rpt{margin:var(--gap-m) 0 var(--gap-l)}
+.rpt-page{background:#F1F1F3;color:#16181D;border-radius:14px;padding:clamp(20px,3vw,40px);
+  max-width:880px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.rpt-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#5E6068;
+  padding-bottom:12px;border-bottom:1px solid #D5D5DA}
+.rpt-brand{font-family:var(--font-head);font-weight:400;letter-spacing:.02em;color:#16181D}
+.rpt h3{margin-top:22px;font-family:var(--font-head);font-weight:300;font-size:clamp(1.3rem,2.2vw,1.6rem);
+  letter-spacing:-.02em;color:#16181D}
+.rpt-meta{margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rpt-meta dt{font-size:12px;color:#5E6068}
+.rpt-meta dd{margin:2px 0 0;font-size:14px}
+.redact{background:#16181D;color:transparent;border-radius:3px;user-select:none}
+.sev{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sev li{border:1px solid #D5D5DA;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#4A4C54}
+.sev b{display:block;font-family:var(--font-head);font-weight:300;font-size:1.6rem;color:#16181D;line-height:1.15}
+.sev .s-crit{border-top:3px solid #8E1F2F}.sev .s-high{border-top:3px solid #C2502D}
+.sev .s-med{border-top:3px solid #B98A16}.sev .s-low{border-top:3px solid #3F7A5A}.sev .s-info{border-top:3px solid #8A8C94}
+.rpt-scroll{margin-top:20px;overflow-x:auto}
+.rpt table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.rpt th{text-align:left;font-weight:500;font-size:12px;color:#5E6068;padding:8px 10px;border-bottom:1px solid #C9C9CF}
+.rpt td{padding:11px 10px;border-bottom:1px solid #E0E0E4;vertical-align:top}
+.rpt td:first-child{font-variant-numeric:tabular-nums;color:#5E6068;white-space:nowrap}
+.rpt td:last-child{white-space:nowrap;color:#3A3C44}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.tag.s-high{background:#B2462A}.tag.s-med{background:#8F6A0E}
+.rpt figcaption{margin-top:12px;color:var(--muted-dim);font-size:13px}
+@media(max-width:640px){
+  .rpt-meta{grid-template-columns:1fr}
+  .sev{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rpt table{min-width:0;font-size:13.5px}
+  .rpt thead{display:none}
+  .rpt tr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid #E0E0E4}
+  .rpt td{padding:0;border:0}
+  .rpt td:nth-child(2){grid-column:2}
+  .rpt td:nth-child(3),.rpt td:nth-child(4){grid-column:2;white-space:normal}
+}
+.scope .device-shot{grid-column:1/-1}
+
+/* ===== Hero 01.12 ред.2: вода снята (чужой ассет). Первый экран ведёт сам продукт:
+   слоган слева, справа живой AI-сотрудник в окне мессенджера. ===== */
+.hero-live{min-height:min(100svh,880px)}
+.hero-live .hero-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+  gap:clamp(32px,5vw,80px);align-items:center}
+.hero-live .hero-demo{min-width:0}
+.hero-live .chat{box-shadow:0 40px 120px -40px rgba(0,0,0,.7)}
+/* Строка прав доступа: вторая половина слогана («security that holds») на языке продукта. */
+.chat-scope{display:flex;flex-wrap:wrap;gap:6px 16px;padding:9px 20px;border-bottom:1px solid var(--hair);
+  font-size:12.5px;color:var(--muted);background:#0C1018}
+.chat-scope span{display:inline-flex;align-items:center;gap:7px}
+.chat-scope span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);opacity:.85}
+/* Окно ленты фиксированной высоты. column-reverse держит низ ленты в кадре без JS,
+   старые сообщения уходят вверх под маску, как в настоящем мессенджере. Прокрутка рукой работает. */
+.chat-win{display:flex;flex-direction:column-reverse;height:clamp(400px,58vh,540px);overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 56px);mask-image:linear-gradient(180deg,transparent 0,#000 56px)}
+.chat-win::-webkit-scrollbar{display:none}
+.hero-live .chat-log{padding-top:40px}
+.hero-live .chat.is-playing{min-height:0!important}
+@media(max-width:1100px) and (min-width:901px){
+  .hero-live .hero-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-live h1{font-size:clamp(2rem,3.6vw,2.6rem)}
+}
+@media(max-width:900px){
+  /* Базовый мобильный hero рассчитан на фон-картинку (текст прижат к низу) — здесь отменяем. */
+  .hero-live{align-items:flex-start;padding-top:clamp(6rem,14vh,8rem);min-height:0}
+  .hero-live::after{content:none}
+  .hero-live .hero-wrap{grid-template-columns:1fr;gap:var(--gap-l)}
+  .chat-win{height:clamp(380px,62svh,480px)}
+}
+@media(max-width:640px){.chat-scope{padding-left:14px;padding-right:14px}}
+
+/* ================= ред.4 (01.12, переделка после «полотна текста») =================
+   Один холодный акцент — лёд-циан --cy. Винный/сиреневый с EN снят полностью.
+   Всё движение — украшение поверх видимого контента: без JS страница целая. */
+:root{--cy:#8FD3E0;--cy-a:rgba(143,211,224,.16)}
+.btn-ghost:hover{border-color:rgba(143,211,224,.5)}
+.tri,.flagship,.scope,.svc,.sec-feature,.rs-stage{border-top-color:var(--hair)}
+.launch li::marker{color:var(--muted-dim)}
+.close{background:linear-gradient(to bottom,transparent,rgba(143,211,224,.035))}
+.foot{border-top-color:var(--hair)}
+.price-note a,.scope-note a,.f-body a{color:var(--ink);border-bottom:1px solid rgba(143,211,224,.45)}
+.price-note a:hover,.scope-note a:hover{border-bottom-color:var(--cy);text-decoration:none}
+.launch-note,.role-ex,.def{background:rgba(237,237,239,.045);box-shadow:inset 0 0 0 1px var(--hair)}
+.m-in{background:rgba(237,237,239,.075);border-color:rgba(237,237,239,.14)}
+
+/* ---------- hero: демо крупнее и в фокусе ---------- */
+.hero-live .hero-wrap{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.hero-live .hero-text h1{font-size:clamp(2.3rem,4.2vw,3.6rem)}
+.hero-live .chat{box-shadow:0 50px 140px -50px rgba(0,0,0,.85),0 0 0 1px rgba(143,211,224,.08)}
+.chat-head{position:relative}
+.chat-live{position:absolute!important;right:18px;top:50%;transform:translateY(-50%);display:inline-flex!important;
+  align-items:center;gap:7px;font-size:12px!important;color:var(--muted)!important;
+  padding:4px 10px;border:1px solid var(--hair-strong);border-radius:999px}
+.chat-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cy);
+  box-shadow:0 0 0 0 rgba(143,211,224,.5);animation:livep 2.4s var(--ease) infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(143,211,224,.45)}70%,100%{box-shadow:0 0 0 7px rgba(143,211,224,0)}}
+/* поле ввода: задача печатается здесь, потом «уходит» в ленту */
+.chat-compose{display:flex;align-items:center;gap:10px;margin:0 14px 14px;padding:10px 10px 10px 16px;
+  border:1px solid var(--hair-strong);border-radius:14px;background:#0B0E15;min-height:48px;font-size:14.5px}
+.chat-compose-t{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chat-compose-t:empty{display:none}
+.chat-compose-t:not(:empty)::after{content:"";display:inline-block;width:1.5px;height:1.05em;margin-left:2px;
+  vertical-align:-2px;background:var(--cy);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.chat-compose-t:not(:empty) + .chat-compose-ph{display:none}
+.chat-compose-ph{color:var(--muted-dim);flex:1}
+.chat-compose-t:not(:empty){flex:1}
+.chat-send{width:30px;height:30px;border-radius:50%;flex:none;margin-left:auto;background:#1A202C;position:relative;
+  transition:background .3s var(--ease)}
+.chat-send::before{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;
+  border-top:1.5px solid var(--muted);border-right:1.5px solid var(--muted);transform:translate(-1px,1px) rotate(-45deg)}
+.chat-compose:has(.chat-compose-t:not(:empty)) .chat-send{background:var(--cy)}
+.chat-compose:has(.chat-compose-t:not(:empty)) .chat-send::before{border-color:#0A0D14}
+/* шаги работы: пока шаг не «на», крутится индикатор; на — галочка */
+.chat.is-playing .m-steps li[data-step]:not(.on)::before{content:"";width:9px;height:9px;margin-right:calc(1.4em - 9px);
+  vertical-align:-1px;border:1.5px solid var(--hair-strong);border-top-color:var(--cy);border-radius:50%;
+  animation:spin .8s linear infinite}
+.chat.is-playing .m-steps li[data-step]:not(.on){color:var(--muted-dim)}
+.chat.is-playing .m-steps li[data-step]:not(.on) ~ li[data-step]:not(.on){visibility:hidden}
+.chat.is-playing .m-steps li[data-step].on{animation:msg .35s var(--ease) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* отчёт собирается строками */
+.chat.is-playing [data-r]:not(.on){opacity:0;transform:translateY(6px)}
+.chat.is-playing [data-r]{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+[data-count]{font-variant-numeric:tabular-nums}
+.chat{transition:opacity .6s var(--ease)}
+.chat.is-fading .chat-win{opacity:0;transition:opacity .6s var(--ease)}
+@media(max-width:900px){.hero-live .hero-wrap{grid-template-columns:1fr}}
+@media(max-width:640px){.chat-compose{margin:0 10px 10px}.chat-live{right:12px}
+  .chat-head span.chat-live{font-size:11px!important}}
+
+/* ---------- общий заголовок раздела: h2 слева, пояснение справа ---------- */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-m);align-items:end}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:300;letter-spacing:-.03em;line-height:1.08;margin:0}
+.sec-head p{color:var(--muted);max-width:52ch;text-wrap:pretty;margin:0}
+.sec-head .flag-lede{margin:0}
+@media(max-width:820px){.sec-head{grid-template-columns:1fr;gap:var(--gap-s)}}
+
+/* ---------- что мы делаем: у каждого направления своё изображение ---------- */
+.svc{padding:var(--gap-xl) 0;border-top:1px solid var(--hair)}
+.svc-grid{margin-top:var(--gap-l);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  grid-template-rows:auto auto;gap:clamp(16px,2vw,24px)}
+.svc-card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:22px;overflow:hidden;
+  background:#0C0F17;color:inherit;text-decoration:none;
+  transition:border-color .4s var(--ease),transform .5s var(--ease)}
+.svc-card:hover{border-color:rgba(143,211,224,.32);transform:translateY(-4px)}
+.svc-card:focus-visible{outline:2px solid var(--cy);outline-offset:4px}
+.svc-card.is-flag{grid-row:span 2}
+.svc-art{margin:0;position:relative;overflow:hidden;aspect-ratio:16/9;background:#0A0D14}
+.svc-card.is-flag .svc-art{aspect-ratio:3/2}
+.svc-art img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);
+  transition:transform 1.2s var(--ease)}
+.svc-card:hover .svc-art img{transform:scale(1.06)}
+.svc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,23,0) 55%,#0C0F17 100%)}
+.svc-body{padding:clamp(20px,2.4vw,32px);padding-top:4px;display:flex;flex-direction:column;flex:1}
+.svc-body h3{font-family:var(--font-head);font-weight:300;letter-spacing:-.025em;font-size:clamp(1.3rem,2vw,1.6rem)}
+.svc-card.is-flag h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.svc-body p{margin-top:10px;color:var(--muted);max-width:46ch;text-wrap:pretty;font-size:16px}
+.svc-body .flag-list{list-style:none;margin-top:20px;padding:0;border-top:1px solid var(--hair)}
+.svc-body .flag-list li{padding:10px 0;border-bottom:1px solid var(--hair);color:var(--muted);font-size:15px}
+.svc-body .flag-sub{margin-top:18px;color:var(--muted);font-size:14.5px}
+.svc-body .go{margin-top:auto;padding-top:18px;color:var(--ink);font-size:15px}
+.svc-card:hover .go{color:var(--cy)}
+@media(max-width:820px){.svc-grid{grid-template-columns:1fr}.svc-card.is-flag{grid-row:auto}
+  .svc-card.is-flag .svc-art{aspect-ratio:16/10}}
+
+/* ---------- AI-сотрудник: схема потока (SVG + SMIL, без JS) ---------- */
+.wflow{margin:var(--gap-l) 0 0;padding:clamp(20px,3vw,40px);border:1px solid var(--hair);border-radius:24px;
+  background:radial-gradient(60% 80% at 50% 50%,rgba(143,211,224,.05),transparent 70%),#0B0E15}
+.wflow svg{display:block;width:100%;height:auto;overflow:visible}
+.flow-m{display:none!important}
+.fl-paths path{fill:none;stroke:rgba(201,199,202,.22);stroke-width:1.2}
+.fl-src rect,.fl-out rect{fill:#10141D;stroke:rgba(201,199,202,.2)}
+.fl-src text,.fl-out text{fill:#C9C7CA;font:400 15px "Onest",system-ui,sans-serif}
+.fl-node rect{fill:#121824;stroke:rgba(143,211,224,.55);stroke-width:1.2}
+.fl-node .fl-ring{fill:none;stroke:rgba(143,211,224,.18);stroke-width:1;transform-box:fill-box;transform-origin:center;
+  animation:ring 3.2s var(--ease) infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.96)}80%,100%{opacity:0;transform:scale(1.08)}}
+.fl-dot{fill:var(--cy)}
+.fl-h{fill:#EDEDEF;font:300 22px "Unbounded",system-ui,sans-serif;letter-spacing:-.02em}
+.fl-s{fill:#8A8B91;font:400 13px "Onest",system-ui,sans-serif}
+.fl-gate rect{fill:#0A0D14;stroke:var(--cy);stroke-width:1}
+.fl-gate text{fill:var(--cy);font:500 12.5px "Onest",system-ui,sans-serif}
+.fl-pulse circle{fill:var(--cy);filter:drop-shadow(0 0 4px rgba(143,211,224,.8))}
+.wflow figcaption{margin-top:18px;color:var(--muted-dim);font-size:14px;text-align:center}
+@media(max-width:760px){.flow-d{display:none!important}.flow-m{display:block!important;max-width:380px;margin:0 auto}
+  .wflow{padding:20px 14px}.fl-src text,.fl-out text{font-size:14px}.fl-h{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.fl-pulse{display:none}.fl-node .fl-ring{animation:none}}
+
+/* шаги запуска: горизонтальная линия времени на десктопе */
+@media(min-width:1000px){
+  .launch.is-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,32px);
+    border-top:0;margin-top:var(--gap-l);position:relative}
+  .launch.is-line::before{content:"";position:absolute;left:0;right:0;top:19px;height:1px;
+    background:linear-gradient(90deg,rgba(143,211,224,.55),var(--hair) 70%)}
+  .launch.is-line li{display:block;border:0;padding:0}
+  .launch.is-line li::before{display:flex;align-items:center;justify-content:center;width:38px;height:38px;
+    border-radius:50%;background:#0A0D14;border:1px solid var(--hair-strong);font-size:1rem;color:var(--ink);
+    position:relative;margin-bottom:22px}
+  .launch.is-line li:first-child::before{border-color:var(--cy);color:var(--cy)}
+  .launch.is-line li div{font-size:15.5px}
+}
+
+/* ---------- безопасность: текст + образец отчёта в перспективе ---------- */
+.sec-feature{padding:var(--gap-xl) 0;border-top:1px solid var(--hair);overflow:hidden}
+.sf-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.sf-text h2{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:300;letter-spacing:-.03em;line-height:1.08}
+.sf-text .scope-note{margin-top:var(--gap-m)}
+.sf-visual{margin:0;position:relative;perspective:1400px}
+.sf-art{position:absolute;inset:-12% -20% -12% -8%;width:128%;height:124%;object-fit:cover;opacity:.55;
+  -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent);
+  pointer-events:none}
+.sf-visual figcaption{position:relative;margin-top:14px;color:var(--muted-dim);font-size:13px}
+.rcard{position:relative;background:linear-gradient(180deg,#121722,#0D111A);border:1px solid rgba(201,199,202,.16);
+  border-radius:18px;padding:clamp(18px,2.4vw,28px);font-size:14px;
+  box-shadow:0 60px 120px -50px rgba(0,0,0,.9),0 0 0 1px rgba(143,211,224,.05) inset;
+  transform:rotateY(-11deg) rotateX(4deg);transform-origin:30% 50%;transition:transform 1s var(--ease)}
+.sf-visual:hover .rcard{transform:rotateY(-4deg) rotateX(1deg)}
+.rcard-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted-dim);
+  padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.rcard-brand{font-family:var(--font-head);color:var(--ink);letter-spacing:.02em}
+.rcard h3{margin-top:16px;font-family:var(--font-head);font-weight:300;font-size:1.25rem;letter-spacing:-.02em}
+.rcard-meta{margin-top:6px;color:var(--muted-dim);font-size:13px}
+.rbars{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px}
+.rbars li{display:grid;grid-template-columns:5.2rem minmax(0,1fr) 1.6rem;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.rbars i{height:6px;border-radius:3px;background:rgba(201,199,202,.08);position:relative;overflow:hidden}
+.rbars i::after{content:"";position:absolute;inset:0;width:calc(var(--w)*100%);border-radius:3px;background:var(--c,#8A8C94)}
+.rbars b{font-family:var(--font-head);font-weight:300;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.s-crit{--c:#E0707A}.s-high{--c:#E39A72}.s-med{--c:#D9BE6A}.s-low{--c:#8FC6A2}.s-info{--c:#8A8C94}
+.rfind{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--hair)}
+.rfind li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.rfind em{font-style:normal;color:var(--muted-dim);font-variant-numeric:tabular-nums;font-size:12.5px}
+.rfind span{color:var(--ink);line-height:1.45}
+.rfind mark{background:transparent;color:var(--c);font-size:12px;border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rfind small{grid-column:2/-1;color:var(--muted-dim);font-size:12px}
+@media(max-width:900px){.sf-grid{grid-template-columns:1fr}.rcard{transform:none}.sf-visual:hover .rcard{transform:none}
+  .sf-art{inset:-10% -20%;width:140%;height:120%}}
+@media(max-width:480px){.rfind li{grid-template-columns:2.2rem minmax(0,1fr)}.rfind mark{grid-column:2;justify-self:start}
+  .rbars li{grid-template-columns:4.6rem minmax(0,1fr) 1.4rem}}
+
+/* ---------- RESIDENT: сцена во всю ширину, устройство справа, текст слева ---------- */
+.rs-stage{position:relative;border-top:1px solid var(--hair);min-height:min(92vh,820px);display:flex;flex-direction:column;
+  justify-content:center;padding:var(--gap-xl) 0 var(--gap-m);overflow:hidden;isolation:isolate}
+.rs-media{position:absolute;inset:0;z-index:-1}
+.rs-media img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.rs-media::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#0A0D14 0%,rgba(10,13,20,.86) 30%,rgba(10,13,20,0) 58%),
+             linear-gradient(180deg,#0A0D14 0%,rgba(10,13,20,0) 16%,rgba(10,13,20,0) 80%,#0A0D14 100%)}
+.rs-copy>div{max-width:520px}
+.rs-copy h2{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:300;letter-spacing:-.035em;line-height:1.02}
+.rs-facts{list-style:none;margin:var(--gap-m) 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--hair)}
+.rs-facts li{padding:13px 0;border-bottom:1px solid var(--hair);color:var(--muted);font-size:15px}
+.rs-facts b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:2px}
+.rs-copy .scope-note{margin-top:var(--gap-m)}
+.rs-cap{margin-top:var(--gap-l);color:var(--muted-dim);font-size:12.5px;text-align:right}
+@media(max-width:900px){
+  .rs-stage{min-height:0;padding-top:0}
+  .rs-media{position:relative;inset:auto;height:62vw;max-height:440px;margin-bottom:-14vw}
+  .rs-media img{object-position:78% 60%}
+  .rs-media::after{background:linear-gradient(180deg,#0A0D14 0%,rgba(10,13,20,0) 20%,rgba(10,13,20,.1) 60%,#0A0D14 100%)}
+  .rs-copy>div{max-width:none}
+  .rs-cap{text-align:left;margin-top:var(--gap-m)}
+}
+
+/* ---------- основатель: фото грузится сразу (не lazy), без серой заглушки ---------- */
+@media(min-width:801px){.founder .f-grid{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center}}
+.f-photo{background:#141822;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.f-body .who{display:flex;align-items:center;gap:10px}
+.f-body .who::before{content:"";width:28px;height:1px;background:var(--cy)}
+
+/* ---------- появление по скроллу: только для того, что ниже первого экрана и только с JS ---------- */
+.rv-wait{opacity:0;transform:translateY(22px)}
+.rv-wait.rv-in{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.rv-wait{opacity:1;transform:none}}
+
+/* ---------- лёгкий параллакс на ключевых визуалах (scroll-driven CSS, без JS, без opacity) ---------- */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference) and (min-width:901px){
+    .rs-media img{animation:pxs linear both;animation-timeline:view();animation-range:cover}
+    .svc-art img{animation:pxa linear both;animation-timeline:view();animation-range:cover}
+    .sf-art{animation:pxb linear both;animation-timeline:view();animation-range:cover}
+  }
+}
+@keyframes pxs{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1.02) translateY(3%)}}
+@keyframes pxa{from{transform:scale(1.08) translateY(-4%)}to{transform:scale(1.08) translateY(4%)}}
+@keyframes pxb{from{transform:translateY(-6%) rotate(-2deg)}to{transform:translateY(6%) rotate(2deg)}}
+/* видео-арты: постер виден сразу; reduced-motion — видео скрыто, остаётся постер фоном */
+.rs-media{background:#0A0D14 url(media/resident-device-poster.jpg) 70% 50%/cover no-repeat}
+.rs-media video,.svc-art video{width:100%;height:100%;object-fit:cover;display:block}
+.rs-media video{object-position:70% 50%}
+.svc-art video{transform:scale(1.02);transition:transform 1.2s var(--ease)}
+.svc-card:hover .svc-art video{transform:scale(1.06)}
+.svc-card.is-flag .svc-art{background:#0A0D14 url(media/art-employees-poster.jpg) center/cover no-repeat}
+@media(max-width:900px){.rs-media{background-image:url(media/resident-device-poster-m.jpg);background-position:78% 60%}
+  .rs-media video{object-position:78% 60%}}
+@media(prefers-reduced-motion:reduce){.rs-media video,.svc-art video{display:none}}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference) and (min-width:901px){
+    .rs-media video{animation:pxs linear both;animation-timeline:view();animation-range:cover}
+  }
+}
+
+/* правки после первого просмотра 1440/390 */
+.svc-card.is-flag .svc-art{aspect-ratio:auto;flex:1 1 auto;min-height:300px}
+.svc-card.is-flag .svc-body{flex:0 0 auto}
+.rs-stage>.wrap{width:100%}
+@media(min-width:901px){
+  .rs-media{left:34%}
+  .rs-media::after{background:linear-gradient(90deg,#0A0D14 0%,rgba(10,13,20,.55) 18%,rgba(10,13,20,0) 40%),
+    linear-gradient(180deg,#0A0D14 0%,rgba(10,13,20,0) 18%,rgba(10,13,20,0) 78%,#0A0D14 100%)}
+  .rs-media video{object-position:62% 55%}
+}
+.sf-art{opacity:.7}
+.rs-media{overflow:hidden}
+@media(min-width:901px){.rs-media video{object-position:100% 55%}}
+
+/* ---------- внутренние страницы: первый экран с артом справа ---------- */
+.page-hero.has-art{position:relative;overflow:hidden;isolation:isolate;min-height:min(78vh,720px);display:flex;align-items:center}
+.page-hero.has-art>.wrap{width:100%;position:relative}
+.page-hero.has-art h1,.page-hero.has-art .lede,.page-hero.has-art .cta-note{max-width:min(36rem,52%)}
+.page-hero.has-art .page-index{max-width:min(40rem,56%)}
+.ph-art{position:absolute;top:0;bottom:0;right:0;left:38%;z-index:-1;overflow:hidden;background:#0A0D14}
+.ph-art video,.ph-art img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#0A0D14 0%,rgba(10,13,20,.6) 22%,rgba(10,13,20,0) 50%),
+             linear-gradient(180deg,rgba(10,13,20,.4) 0%,rgba(10,13,20,0) 20%,rgba(10,13,20,0) 75%,#0A0D14 100%)}
+.ph-resident .ph-art video{object-position:100% 55%}
+.ph-security .ph-art img{object-position:70% 50%}
+.ph-agents .ph-art video{object-position:60% 50%}
+@media(max-width:900px){
+  .page-hero.has-art{display:block;min-height:0;padding-top:0}
+  .ph-art{position:relative;left:auto;height:56vw;max-height:380px;margin-bottom:-6vw}
+  .ph-art::after{background:linear-gradient(180deg,#0A0D14 0%,rgba(10,13,20,0) 22%,rgba(10,13,20,0) 60%,#0A0D14 100%)}
+  .page-hero.has-art h1,.page-hero.has-art .lede,.page-hero.has-art .cta-note,.page-hero.has-art .page-index{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.ph-art video{display:none}
+  .ph-agents .ph-art{background:#0A0D14 url(media/art-employees-poster.jpg) 60% 50%/cover}
+  .ph-resident .ph-art{background:#0A0D14 url(media/resident-device-poster.jpg) 100% 55%/cover}}
+.flagship .wflow{margin-top:var(--gap-l)}
+
+/* ---------- образец отчёта на security: тёмная страница в нашем стиле ---------- */
+.rpt-page{background:linear-gradient(180deg,#121722,#0D111A);color:var(--ink);border:1px solid rgba(201,199,202,.16);
+  box-shadow:0 60px 120px -50px rgba(0,0,0,.9);max-width:960px}
+.rpt-top{color:var(--muted-dim);border-bottom-color:var(--hair)}
+.rpt-brand,.rpt h3{color:var(--ink)}
+.rpt-meta dt{color:var(--muted-dim)}.rpt-meta dd{color:var(--ink)}
+.redact{background:#2A2F3A;color:transparent}
+.sev li{border-color:var(--hair);color:var(--muted);background:rgba(237,237,239,.02);border-top-width:1px!important;position:relative;overflow:hidden}
+.sev li::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
+.sev b{color:var(--ink)}
+.rpt th{color:var(--muted-dim);border-bottom-color:var(--hair-strong)}
+.rpt td{border-bottom-color:var(--hair);color:var(--ink)}
+.rpt td:first-child,.rpt td:last-child{color:var(--muted)}
+.tag{background:transparent!important;color:var(--c);border:1px solid currentColor}
+@media(max-width:640px){.rpt tr{border-bottom-color:var(--hair)}}
+.sev li{border-top-color:var(--hair)!important}
+@media(min-width:901px){.ph-resident .ph-art{left:46%}}
+@media(min-width:901px){.rs-copy>*{max-width:30rem}}
+@media(max-width:900px){.ph-art{margin-bottom:0}.ph-art::after{background:linear-gradient(180deg,#0A0D14 0%,rgba(10,13,20,0) 22%,rgba(10,13,20,0) 55%,#0A0D14 98%)}}
