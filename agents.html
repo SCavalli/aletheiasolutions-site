@@ -23,8 +23,8 @@
 <meta name="theme-color" content="#0A0D14">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site-v3.css?v=en-20261215a">
-<link rel="stylesheet" href="en.css?v=en-20261215a">
+<link rel="stylesheet" href="site-v3.css?v=en-20261215b">
+<link rel="stylesheet" href="en.css?v=en-20261215b">
 </head>
 <body>
 
@@ -49,7 +49,9 @@
 
   <section class="page-hero has-art ph-agents">
     <div class="ph-art" aria-hidden="true"><!--арт gpt-image + Kling v3 i2v, 01.12-->
-      <video autoplay muted loop playsinline preload="metadata" poster="media/art-employees-poster.jpg"><source src="media/art-employees.mp4" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" data-lazy-play poster="media/art-employees-poster.jpg" width="1280" height="854">
+        <source media="(min-width:901px)" src="media/art-employees.mp4" type="video/mp4">
+        <source src="media/art-employees-m.mp4" type="video/mp4"></video>
     </div>
     <div class="wrap">
       <a class="backlink" href="index.html">← All ALETHEIA services</a>
@@ -551,9 +553,10 @@
   </div>
 </footer>
 
-<script src="lead-form.js?v=en-20261215a"></script>
-<script src="nav-menu.js?v=en-20261215a"></script>
-<script src="reveal.js?v=en-20261215a" defer></script>
-<script src="demo.js?v=en-20261215a" defer></script>
+<script src="lead-form.js?v=en-20261215b"></script>
+<script src="nav-menu.js?v=en-20261215b"></script>
+<script src="reveal.js?v=en-20261215b" defer></script>
+<script src="video-lazy.js?v=en-20261215b" defer></script>
+<script src="demo.js?v=en-20261215b" defer></script>
 </body>
 </html>

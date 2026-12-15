@@ -593,6 +593,9 @@
   .ph-art::after{background:linear-gradient(180deg,#0A0D14 0%,rgba(10,13,20,0) 22%,rgba(10,13,20,0) 60%,#0A0D14 100%)}
   .page-hero.has-art h1,.page-hero.has-art .lede,.page-hero.has-art .cta-note,.page-hero.has-art .page-index{max-width:none}
 }
+/* 15.12: постер hero RESIDENT — фоном, свой под ширину; атрибут poster тянул десктопный кадр и на мобилу */
+.ph-resident .ph-art{background:#0A0D14 url(media/resident-device-poster.jpg) 100% 55%/cover no-repeat}
+@media(max-width:900px){.ph-resident .ph-art{background-image:url(media/resident-device-poster-m.jpg)}}
 @media(prefers-reduced-motion:reduce){.ph-art video{display:none}
   .ph-agents .ph-art{background:#0A0D14 url(media/art-employees-poster.jpg) 60% 50%/cover}
   .ph-resident .ph-art{background:#0A0D14 url(media/resident-device-poster.jpg) 100% 55%/cover}}
