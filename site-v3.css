@@ -268,6 +268,8 @@ h2{max-width:min(100%,22ch);
 .btn-ghost:focus-visible,.nav-links a:focus-visible,.brand:focus-visible,
 .scroll-hint:focus-visible,.foot-links a:focus-visible{
   outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+/* 15.12: бургер-кнопка — та же фирменная рамка фокуса, но своё скругление 12px не трогаем */
+.nav-burger:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 /* ---------- FLAGSHIP: не карточки, а типографика ---------- */
 .flagship{padding:var(--gap-xl) 0;border-top:1px solid var(--hair)}

@@ -30,7 +30,11 @@
     btn.innerHTML = burger.innerHTML;
     btn.setAttribute('aria-label', burger.getAttribute('aria-label') || 'Menu');
     btn.setAttribute('aria-controls', menu.id);
-    burger.parentNode.replaceChild(btn, burger);
+    /* Кнопку ставим в DOM прямо перед меню: так следующий Tab с открытого бургера
+       попадает в пункты меню, а не в контент. На мобиле меню absolute, .btn скрыта,
+       бургер справа за счёт margin-left:auto, поэтому вид не меняется. */
+    burger.parentNode.removeChild(burger);
+    menu.parentNode.insertBefore(btn, menu);
     burger = btn;
     burger.addEventListener('click', function(){
       toggle.checked = !toggle.checked;
