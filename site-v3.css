@@ -101,6 +101,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;
    навигация не имеет права зависеть от того, выполнился ли скрипт. */
 .nav-toggle{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
 .nav-burger{display:none}
+/* 15.12: со скриптом бургер — <button> (nav-menu.js). Снимаем умолчания браузера с нулевой
+   специфичностью, чтобы правила .nav-burger ниже по-прежнему решали рамку, фон и отступ. */
+:where(button.nav-burger){appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;
+  background:transparent;font:inherit;color:inherit}
 @media(max-width:1080px){
   .nav-in{height:64px;gap:12px;position:relative}
   .nav .btn{display:none}            /* кнопка переезжает внутрь меню */

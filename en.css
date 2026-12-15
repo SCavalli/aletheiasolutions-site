@@ -208,7 +208,7 @@
 .chat-log{list-style:none;margin:0;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5}
 .m{max-width:86%;position:relative}
 .m p{margin:0}
-.m time{display:block;margin-top:4px;font-size:11.5px;color:var(--muted-dim);font-variant-numeric:tabular-nums}
+.m time{display:block;margin-top:4px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .m-in{align-self:flex-end;background:rgba(143,211,224,.24);border:1px solid rgba(143,211,224,.38);
   border-radius:16px 16px 4px 16px;padding:10px 14px}
 .m-in time{text-align:right}
@@ -597,8 +597,9 @@
 .ph-resident .ph-art{background:#0A0D14 url(media/resident-device-poster.jpg) 100% 55%/cover no-repeat}
 @media(max-width:900px){.ph-resident .ph-art{background-image:url(media/resident-device-poster-m.jpg)}}
 @media(prefers-reduced-motion:reduce){.ph-art video{display:none}
-  .ph-agents .ph-art{background:#0A0D14 url(media/art-employees-poster.jpg) 60% 50%/cover}
-  .ph-resident .ph-art{background:#0A0D14 url(media/resident-device-poster.jpg) 100% 55%/cover}}
+  .ph-agents .ph-art{background:#0A0D14 url(media/art-employees-poster.jpg) 60% 50%/cover}}
+/* RESIDENT: постер фоном уже задан выше для всех режимов (свой под ширину), при
+   reduced-motion достаточно спрятать видео; переопределение тут тянуло десктопный кадр на 390 */
 .flagship .wflow{margin-top:var(--gap-l)}
 
 /* ---------- образец отчёта на security: тёмная страница в нашем стиле ---------- */
